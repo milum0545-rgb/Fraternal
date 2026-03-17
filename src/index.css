@@ -90,7 +90,8 @@
   }
 
   .hero-overlay {
-    @apply absolute inset-0 bg-background/80;
+    @apply absolute inset-0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.5) 100%);
   }
 
   .hero-content {
@@ -200,4 +201,178 @@
 
 .animate-fadeUp {
   animation: fadeUp 0.4s ease forwards;
+}
+
+/* AI Hero Background Animations */
+@keyframes flowLine {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 1000;
+  animation: flowLine 6s ease-in-out infinite;
+}
+
+.animate-flow-delay1 {
+  stroke-dasharray: 1000;
+  animation: flowLine 7s ease-in-out infinite 1s;
+}
+
+.animate-flow-delay2 {
+  stroke-dasharray: 1000;
+  animation: flowLine 8s ease-in-out infinite 2s;
+}
+
+.animate-flow-delay3 {
+  stroke-dasharray: 1000;
+  animation: flowLine 7.5s ease-in-out infinite 0.5s;
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    opacity: 1;
+    r: 8;
+  }
+  50% {
+    opacity: 0.7;
+    r: 10;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    r: 15;
+    opacity: 0.4;
+  }
+  50% {
+    r: 25;
+    opacity: 0.1;
+  }
+  100% {
+    r: 15;
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse {
+  animation: pulseNode 2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-15px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-30px) translateX(0px);
+  }
+  75% {
+    transform: translateY(-15px) translateX(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float 10s ease-in-out infinite 2s;
+}
+
+.animate-float-delay2 {
+  animation: float 9s ease-in-out infinite 4s;
+}
+
+/* Particle animations */
+@keyframes particleFloat1 {
+  0% {
+    transform: translate(0, 100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(50px, -100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat2 {
+  0% {
+    transform: translate(0, 100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-80px, -100vh) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat3 {
+  0% {
+    transform: translate(0, 100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(120px, -100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat4 {
+  0% {
+    transform: translate(0, 100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100px, -100vh) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  background: #F4BF3B;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.particle-1 {
+  left: 10%;
+  animation: particleFloat1 12s linear infinite;
+  animation-delay: 0s;
+  opacity: 0.4;
+}
+
+.particle-2 {
+  left: 20%;
+  animation: particleFloat2 14s linear infinite;
+  animation-delay: 2s;
+  opacity: 0.3;
+}
+
+.particle-3 {
+  left: 50%;
+  animation: particleFloat3 16s linear infinite;
+  animation-delay: 4s;
+  opacity: 0.35;
+}
+
+.particle-4 {
+  right: 10%;
+  animation: particleFloat4 13s linear infinite;
+  animation-delay: 6s;
+  opacity: 0.3;
 }
