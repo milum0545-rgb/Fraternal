@@ -1,4 +1,4 @@
-import heroBg from "@/assets/hero-bg.jpg";
+import AIHeroBackground from "./AIHeroBackground";
 
 interface HeroSectionProps {
   title: React.ReactNode;
@@ -9,7 +9,7 @@ interface HeroSectionProps {
 const HeroSection = ({ title, subtitle, children }: HeroSectionProps) => {
   return (
     <section className="page-hero">
-      <div className="page-hero-bg" style={{ backgroundImage: `url(${heroBg})` }} />
+      <AIHeroBackground />
       <div className="hero-overlay" />
       <div className="hero-content">
         <h1 className="section-title text-4xl md:text-5xl lg:text-6xl animate-fade-in-up">{title}</h1>
