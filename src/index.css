@@ -6,49 +6,55 @@
 
 @layer base {
   :root {
-    --background: 220 20% 7%;
-    --foreground: 210 20% 92%;
+    /* Base layout */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%; /* #333333 */
 
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
 
-    --primary: 185 72% 48%;
-    --primary-foreground: 220 20% 7%;
+    /* PRIMARY BRAND COLOR */
+    --primary: 43 89% 59%; /* #F4BF3B */
+    --primary-foreground: 0 0% 20%;
 
-    --secondary: 220 16% 16%;
-    --secondary-foreground: 210 20% 85%;
+    /* SECONDARY COLORS */
+    --secondary: 43 71% 50%; /* #D9A624 */
+    --secondary-foreground: 0 0% 20%;
 
-    --muted: 220 14% 14%;
-    --muted-foreground: 215 15% 55%;
+    --accent: 43 80% 43%; /* #C49316 */
+    --accent-foreground: 0 0% 100%;
 
-    --accent: 185 72% 48%;
-    --accent-foreground: 220 20% 7%;
+    /* MUTED + GRAYS */
+    --muted: 0 0% 85%; /* #D9D9D9 */
+    --muted-foreground: 0 0% 33%; /* #555555 */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 43 89% 59%;
 
-    --border: 220 14% 18%;
-    --input: 220 14% 18%;
-    --ring: 185 72% 48%;
+    /* DESTRUCTIVE */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 220 18% 10%;
-    --sidebar-foreground: 210 20% 85%;
-    --sidebar-primary: 185 72% 48%;
-    --sidebar-primary-foreground: 220 20% 7%;
-    --sidebar-accent: 220 14% 14%;
-    --sidebar-accent-foreground: 210 20% 85%;
-    --sidebar-border: 220 14% 18%;
-    --sidebar-ring: 185 72% 48%;
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 43 89% 59%;
+    --sidebar-primary-foreground: 0 0% 20%;
+    --sidebar-accent: 40 69% 39%; /* #A87C1F */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 43 89% 59%;
 
-    /* Custom tokens */
-    --hero-overlay: 220 20% 7%;
-    --glow: 185 72% 48%;
-    --stat-bg: 220 16% 12%;
+    /* Custom brand tokens */
+    --hero-overlay: 0 0% 100%;
+    --glow: 43 89% 59%;
+    --stat-bg: 0 0% 97%;
   }
 }
 
