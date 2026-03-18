@@ -1,18 +1,16 @@
 import { Link } from "react-router-dom";
+import FraternalLogo from "../../assets/FraternalLogo.png";
 
 const Footer = () => {
   return (
     <footer className="bg-card border-t border-border py-12">
-      <div className="section-container">
+      <div className="px-8 py-0">
         <div className="flex flex-col gap-8">
           {/* Logo & Top Section */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Logo */}
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-heading font-bold text-sm">F</span>
-              </div>
-              <span className="font-heading font-bold text-lg text-foreground">Fraternal</span>
+            <div>
+              <img src={FraternalLogo} alt="Fraternal Logo" className="h-10 w-auto" />
             </div>
 
             {/* Links */}

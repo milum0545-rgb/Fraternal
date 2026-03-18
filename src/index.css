@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -16,20 +16,25 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 20%;
 
-    /* PRIMARY BRAND COLOR */
-    --primary: 43 89% 59%; /* #F4BF3B */
+    /* PRIMARY BRAND COLORS */
+    /* Primary Gold: #F4BF3B */
+    --primary: 43 89% 59%;
     --primary-foreground: 0 0% 20%;
 
     /* SECONDARY COLORS */
-    --secondary: 43 71% 50%; /* #D9A624 */
+    /* Secondary Gold: #FAB719 */
+    --secondary: 43 95% 51%;
     --secondary-foreground: 0 0% 20%;
 
-    --accent: 43 80% 43%; /* #C49316 */
+    /* Tertiary Gold: #EDAA00 */
+    --accent: 43 100% 46%;
     --accent-foreground: 0 0% 100%;
 
     /* MUTED + GRAYS */
-    --muted: 0 0% 85%; /* #D9D9D9 */
-    --muted-foreground: 0 0% 33%; /* #555555 */
+    /* Light Gray: #D9D9D9 */
+    --muted: 0 0% 85%;
+    /* Medium Gray: #555555 */
+    --muted-foreground: 0 0% 33%;
 
     --border: 0 0% 88%;
     --input: 0 0% 88%;
@@ -46,7 +51,8 @@
     --sidebar-foreground: 0 0% 20%;
     --sidebar-primary: 43 89% 59%;
     --sidebar-primary-foreground: 0 0% 20%;
-    --sidebar-accent: 40 69% 39%; /* #A87C1F */
+    /* Dark Gold Tertiary: #A87C1F */
+    --sidebar-accent: 40 69% 39%;
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 0 0% 90%;
     --sidebar-ring: 43 89% 59%;
@@ -59,6 +65,10 @@
 }
 
 @layer base {
+  html {
+    font-family: "Poppins", sans-serif;
+  }
+
   * {
     @apply border-border;
   }
@@ -69,7 +79,7 @@
 
   /* Headings now use same font as body */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-body;
+    @apply font-body font-bold;
   }
 }
 

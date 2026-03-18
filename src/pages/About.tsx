@@ -121,7 +121,7 @@ const About = () => {
           />
         </div>
         <div className="h-12 mb-2 flex items-center justify-center text-center">
-          <h3 className="text-lg text-primary font-semibold">Process-first</h3>
+          <h3 className="text-base text-primary font-semibold">Process-first</h3>
         </div>
         <p className="text-muted-foreground leading-relaxed text-xs mt-auto ">
           We begin with understanding and optimising business processes before introducing technology. Strategy drives tooling — not the other way around.
@@ -138,7 +138,7 @@ const About = () => {
           />
         </div>
         <div className="h-12 mb-2 flex items-center justify-center text-center">
-          <h3 className="text-lg text-primary font-semibold">Proof Before Scale</h3>
+          <h3 className="text-base text-primary font-semibold">Proof Before Scale</h3>
         </div>
         <p className="text-muted-foreground leading-relaxed text-xs ">
           We deliver measurable outcomes early, validate impact, and scale progressively with clarity and confidence.
@@ -155,7 +155,7 @@ const About = () => {
           />
         </div>
         <div className="h-12 mb-2 flex items-center justify-center text-center">
-          <h3 className="text-lg text-primary font-semibold">Mechanical sympathy</h3>
+          <h3 className="text-base text-primary font-semibold">Mechanical sympathy</h3>
         </div>
         <p className="text-muted-foreground leading-relaxed text-xs">
           We design solutions that respect system architecture, constraints and performance realities — engineering discipline over experimentation.
@@ -172,7 +172,7 @@ const About = () => {
           />
         </div>
         <div className="h-12 mb-2 flex items-center justify-center text-center">
-          <h3 className="text-lg text-primary font-semibold">Modular Innovation</h3>
+          <h3 className="text-base text-primary font-semibold">Modular Innovation</h3>
         </div>
         <p className="text-muted-foreground leading-relaxed text-xs">
           Modular, extensible systems that adapt to change — enabling sustainable innovation without costly rewrites.

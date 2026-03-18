@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import FraternalLogo from "../../assets/FraternalLogo.png";
 
 const navLinks = [
   { label: "About", path: "/about" },
@@ -17,13 +18,9 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-<div className="section-container flex items-center justify-between h-16 md:h-20 px-8">
-        {/* Logo */}
+      <div className="section-container flex items-center justify-between h-16 md:h-20 px-8 bg-white">        {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-heading font-bold text-lg">F</span>
-          </div>
-          <span className="font-heading font-bold text-xl text-foreground">Fraternal</span>
+          <img src={FraternalLogo} alt="Fraternal Logo" className="h-12 w-auto" />
         </Link>
 
         {/* Desktop nav */}
