@@ -10,7 +10,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Logo */}
             <div>
-              <img src={FraternalLogo} alt="Fraternal Logo" className="h-10 w-auto" />
+              <img src={FraternalLogo} alt="Fraternal Logo" className="h-12 w-auto" />
             </div>
 
             {/* Links */}
