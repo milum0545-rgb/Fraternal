@@ -143,10 +143,10 @@ const HowWeEngage = () => {
   const touchDeltaX = useRef<number>(0);
 
   useEffect(() => {
-    // ensure translation updates if slides or activePhase change
+    // Scroll to the active phase
     if (trackRef.current) {
-      const percent = -(activePhase * 100);
-      trackRef.current.style.transform = `translateX(${percent}%)`;
+      const width = trackRef.current.scrollWidth / phases.length;
+      trackRef.current.scrollLeft = activePhase * width;
     }
   }, [activePhase]);
 
@@ -159,12 +159,6 @@ const HowWeEngage = () => {
     if (touchStartX.current == null) return;
     const currentX = e.touches[0].clientX;
     touchDeltaX.current = currentX - touchStartX.current;
-    if (trackRef.current) {
-      const width = trackRef.current.clientWidth;
-      const deltaPercent = (touchDeltaX.current / width) * 100;
-      trackRef.current.style.transition = "none";
-      trackRef.current.style.transform = `translateX(${-(activePhase * 100) + deltaPercent}%)`;
-    }
   };
 
   const onTouchEnd = () => {
@@ -179,10 +173,6 @@ const HowWeEngage = () => {
       } else {
         setActivePhase((s) => Math.max(s - 1, 0));
       }
-    } else {
-      // snap back
-      if (trackRef.current) trackRef.current.style.transition = "transform 300ms ease";
-      if (trackRef.current) trackRef.current.style.transform = `translateX(${-(activePhase * 100)}%)`;
     }
   };
 
@@ -343,97 +333,131 @@ const HowWeEngage = () => {
       to prove value early and adapt as we learn.
     </p>
 
-    <div className="relative flex justify-center">
-      {/* Single card carousel container */}
-      <div className="relative max-w-2xl w-full overflow-hidden border border-border rounded-lg bg-white">
-        {/* Track */}
-        <div
-          ref={trackRef}
-          className="flex transition-transform duration-300"
-          style={{ transform: `translateX(-${activePhase * 100}%)` }}
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
-        >
-          {phases.map((phase) => (
-            <div
-              key={phase.num}
-              className="flex-shrink-0 w-full p-6 flex flex-col box-border gap-4"
-            >
-              {/* Phase Number & Title Centered */}
-              <div className="text-center mb-4">
-                <span className="text-lg font-heading font-bold text-primary tracking-widest uppercase block">
-                  Phase {phase.num}
-                </span>
-                <h3 className="text-xl font-heading font-semibold text-primary mt-2">
-                  {phase.title}
-                </h3>
-              </div>
-
-              {/* Main content: description + tracks */}
-              <div className="text-left break-words space-y-3 text-sm">
-                {/* Split description by line breaks */}
-                {phase.description.split("\n").map((line, idx) => {
-                  if (line.startsWith("Track")) {
-                    // Track titles bold
-                    return (
-                      <p key={idx} className="font-semibold mt-2">
-                        {line}
-                      </p>
-                    );
-                  } else if (line.trim() === "") {
-                    // Skip empty lines
-                    return null;
-                  } else {
-                    return <p key={idx}>{line}</p>;
-                  }
-                })}
-              </div>
-
-              {/* Outcomes */}
-              <div className="text-left mt-4">
-                <h4 className="text-sm font-semibold text-primary mb-2">Outcomes:</h4>
-                <ul className="space-y-1">
-                  {phase.outcomes.map((o) => (
-                    <li key={o} className="text-sm flex items-start gap-2 break-words">
-                      <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                      {o}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Controls */}
-        <button
-          aria-label="Previous phase"
-          onClick={() => setActivePhase((s) => (s - 1 + phases.length) % phases.length)}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-gray-900"
-        >
-          ‹
-        </button>
-        <button
-          aria-label="Next phase"
-          onClick={() => setActivePhase((s) => (s + 1) % phases.length)}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-gray-900"
-        >
-          ›
-        </button>
-
-        {/* Dots */}
-        <div className="absolute inset-x-0 -bottom-8 flex items-center justify-center gap-2">
-          {phases.map((_, idx) => (
-            <button
-              key={idx}
-              aria-label={`Go to phase ${idx + 1}`}
-              onClick={() => setActivePhase(idx)}
-              className={`w-3 h-3 rounded-full ${activePhase === idx ? "bg-primary" : "bg-muted-foreground/40"}`}
-            />
-          ))}
-        </div>
+    {/* Horizontal Scrollable Phases */}
+    <div className="relative w-full">
+      {/* Phase Indicators - At Top */}
+      <div className="flex items-center justify-center gap-4 mb-8">
+        {phases.map((phase, idx) => (
+          <button
+            key={idx}
+            aria-label={`Go to phase ${idx + 1}`}
+            onClick={() => setActivePhase(idx)}
+            className={`px-4 py-2 rounded-full transition-all duration-300 text-sm font-medium ${
+              activePhase === idx
+                ? "bg-primary text-white shadow-md"
+                : "bg-primary/10 text-primary hover:bg-primary/20"
+            }`}
+          >
+            Phase {phase.num}
+          </button>
+        ))}
       </div>
+
+      {/* Scroll Container */}
+      <div
+        ref={trackRef}
+        className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-6 pb-4"
+        style={{
+          scrollBehavior: "smooth",
+          WebkitOverflowScrolling: "touch",
+        }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        {phases.map((phase, idx) => (
+          <div
+            key={phase.num}
+            className="flex-shrink-0 w-full snap-center px-0"
+            style={{ minWidth: "100%" }}
+          >
+            {/* Phase Content - Left Detail, Right Outcomes Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start animate-fade-in-up">
+              
+              {/* LEFT SIDE - Phase Details */}
+              <div className="space-y-6">
+                {/* Phase Badge & Title - Side by Side */}
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 border-2 border-primary flex-shrink-0">
+                    <span className="text-lg font-heading font-bold text-primary">{phase.num}</span>
+                  </div>
+                  <h3 className="text-xl lg:text-2xl font-heading font-bold text-primary">
+                    {phase.title}
+                  </h3>
+                </div>
+
+                {/* Highlight */}
+                <div className="bg-primary/5 border-l-4 border-primary pl-4 py-3">
+                  <p className="text-sm lg:text-base font-semibold text-primary">
+                    {phase.highlight}
+                  </p>
+                </div>
+
+                {/* Description with Tracks */}
+                <div className="space-y-3 text-sm lg:text-base text-muted-foreground leading-relaxed">
+                  {phase.description.split("\n").map((line, idx) => {
+                    if (line.startsWith("Track")) {
+                      return (
+                        <p key={idx} className="font-semibold text-primary mt-4 pt-2">
+                          {line}
+                        </p>
+                      );
+                    } else if (line.trim() === "") {
+                      return null;
+                    } else {
+                      return <p key={idx}>{line}</p>;
+                    }
+                  })}
+                </div>
+              </div>
+
+              {/* RIGHT SIDE - Outcomes Card */}
+              <div className="h-full">
+                <div className="rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10 p-6 lg:p-8 shadow-lg hover:shadow-xl transition-all duration-300 sticky top-20">
+                  <h4 className="text-lg lg:text-xl font-heading font-bold text-primary mb-5 flex items-center gap-2">
+                    <CheckCircle className="w-6 h-6 text-primary" />
+                    Outcomes
+                  </h4>
+                  <ul className="space-y-3">
+                    {phase.outcomes.map((outcome, outIdx) => (
+                      <li
+                        key={outcome}
+                        className="flex items-start gap-3 animate-fade-in-up"
+                        style={{ animationDelay: `${outIdx * 0.05}s` }}
+                      >
+                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-1">
+                          <div className="w-2 h-2 rounded-full bg-primary" />
+                        </div>
+                        <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
+                          {outcome}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Navigation Arrows - Positioned on Sides */}
+      <button
+        aria-label="Previous phase"
+        onClick={() => setActivePhase((s) => (s - 1 + phases.length) % phases.length)}
+        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 w-12 h-12 rounded-full bg-primary/10 hover:bg-primary hover:text-white text-primary transition-all duration-300 flex items-center justify-center border border-primary/20 hover:border-primary font-bold text-xl z-10"
+      >
+        ‹
+      </button>
+
+      <button
+        aria-label="Next phase"
+        onClick={() => setActivePhase((s) => (s + 1) % phases.length)}
+        className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 w-12 h-12 rounded-full bg-primary/10 hover:bg-primary hover:text-white text-primary transition-all duration-300 flex items-center justify-center border border-primary/20 hover:border-primary font-bold text-xl z-10"
+      >
+        ›
+      </button>
     </div>
   </div>
 </section>

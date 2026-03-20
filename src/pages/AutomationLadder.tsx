@@ -165,22 +165,25 @@ const AutomationLadder = () => {
             Within each ladder level, one or more of these technology approaches or capabilities can be applied in isolation or in combination, depending on the problem being solved.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {technologies.map((tech) => (
               <div
                 key={tech.title}
-                className="border border-border rounded-lg p-6 hover:shadow-lg transition-all flex flex-col h-full text-primary "
+                className="rounded-2xl overflow-hidden border border-border bg-white hover:shadow-lg transition-all duration-300"
               >
-                <div className="flex justify-center mb-6">
+                {/* Top - full-width image */}
+                <div className="w-full overflow-hidden bg-gray-50">
                   <img 
                     src={tech.image} 
                     alt={tech.title}
-                    className="h-48 w-48 rounded-lg "
+                    className="w-full h-60 object-cover rounded-t-2xl"
                   />
                 </div>
-                <div>
-                  <h3 className="mb-2 ">{tech.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed text-xs ">
+
+                {/* Content area */}
+                <div className="p-4">
+                  <h3 className="text-lg font-semibold text-primary mb-2">{tech.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {tech.description}
                   </p>
                 </div>
