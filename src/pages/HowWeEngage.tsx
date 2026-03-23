@@ -187,7 +187,7 @@ const HowWeEngage = () => {
       <section className="page-section">
         <div className="section-container ">
           <h2 className="page-section-title text-center mb-6">Our <span className="glow-text">Methodology</span></h2>
-<div className="grid lg:grid-cols-2 gap-12 items-center p-6 rounded-lg border border-border bg-white">
+<div className="grid lg:grid-cols-2 gap-12 items-center p-6 rounded-lg ">
 
             <div>
               <p className="page-section-text leading-relaxed text-muted-foreground">
@@ -356,7 +356,7 @@ const HowWeEngage = () => {
       {/* Scroll Container */}
       <div
         ref={trackRef}
-        className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-6 pb-4"
+        className="flex overflow-x-hidden snap-x snap-mandatory scroll-smooth gap-6 pb-4"
         style={{
           scrollBehavior: "smooth",
           WebkitOverflowScrolling: "touch",
